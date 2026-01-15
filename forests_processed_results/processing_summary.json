@@ -1,0 +1,10 @@
+{
+  "total_diseases": 410,
+  "total_symptoms_before_filtering": 1676,
+  "total_symptoms_after_filtering": 502,
+  "selected_symptoms_count": 220,
+  "reduced_dataset_diseases": 395,
+  "average_symptoms_per_disease_before": 9.180487804878048,
+  "average_symptoms_per_disease_after": 4.351898734177215,
+  "reduction_ratio": 0.5617529880478087
+}

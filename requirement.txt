@@ -1,0 +1,10 @@
+pip install pandas
+pip install numpy
+pip install re
+pip install sklearn.ensemble
+pip install sklearn.preprocessing
+pip install matplotlib.pyplot
+pip install seaborn
+pip install scipy
+pip install warnings
+pip install tqdm

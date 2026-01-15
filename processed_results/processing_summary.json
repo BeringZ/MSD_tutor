@@ -1,0 +1,23 @@
+{
+  "total_diseases": 412,
+  "total_symptoms": 1035,
+  "selected_symptoms_count": 352,
+  "reduced_dataset_diseases": 407,
+  "average_symptoms_per_disease_before": 11.487864077669903,
+  "average_symptoms_per_disease_after": 4.525798525798526,
+  "reduction_ratio": 0.659903381642512,
+  "retention_ratio": 0.34009661835748795,
+  "importance_statistics": {
+    "mean": 0.000966183574879227,
+    "std": 0.001453439822672563,
+    "max": 0.008434613583534277,
+    "min": 0.0,
+    "percentile_75": 0.0017074298118869013,
+    "percentile_90": 0.0031779506937596805
+  },
+  "cumulative_importance_info": {
+    "target_cumulative": 0.95,
+    "actual_cumulative": 0.9501830106647827,
+    "selected_by_cumulative": true
+  }
+}
