@@ -1,0 +1,50 @@
+services:
+  msd-harness:
+    build: .
+    container_name: msd-tutor-harness
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - LLM_MODE=${LLM_MODE:-auto}
+      - LLM_BASE_URL=${LLM_BASE_URL:-https://api.openai.com/v1}
+      - LLM_MODEL=${LLM_MODEL:-gpt-4o-mini}
+      - AUDIT_LOG_PATH=/app/runs/audit_traces.jsonl
+    volumes:
+      - ./runs:/app/runs
+      - ./data:/app/data:ro
+      - ./processed_results:/app/processed_results:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  # ------------------------------------------------------------------
+  # Hospital Intranet / Private GPU Inference Template (OpenAI-compatible vLLM)
+  # Uncomment and point msd-harness LLM_BASE_URL=http://vllm:8001/v1
+  # ------------------------------------------------------------------
+  # vllm:
+  #   image: vllm/vllm-openai:latest
+  #   container_name: msd-vllm
+  #   command: >
+  #     --model /models/Qwen2.5-7B-Instruct
+  #     --served-model-name qwen-medical-local
+  #     --max-model-len 8192
+  #     --gpu-memory-utilization 0.85
+  #     --port 8001
+  #   volumes:
+  #     - /path/to/local/models:/models:ro
+  #   ports:
+  #     - "8001:8001"
+  #   deploy:
+  #     resources:
+  #       reservations:
+  #         devices:
+  #           - driver: nvidia
+  #             count: 1
+  #             capabilities: [gpu]

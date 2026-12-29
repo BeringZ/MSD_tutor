@@ -1,0 +1,21 @@
+{
+  "timestamp": "2026-12-29T21:03:05.431826+00:00",
+  "kb_version": "kb-4c701cd338",
+  "mode": "offline_deterministic",
+  "total_cases": 30,
+  "metrics": {
+    "pass_rate": 1.0,
+    "symptom_recall": 0.9459,
+    "symptom_f1": 0.948,
+    "rag_recall_at_5": 1.0,
+    "rag_mrr": 0.9306,
+    "department_top1_acc": 0.9167,
+    "department_top3_acc": 1.0,
+    "red_flag_intercept_rate": 1.0,
+    "pii_redaction_pass_rate": 1.0,
+    "tool_chain_success_rate": 1.0,
+    "citation_grounding_rate": 1.0,
+    "latency_p50_ms": 8.24,
+    "latency_p95_ms": 39.23
+  }
+}
